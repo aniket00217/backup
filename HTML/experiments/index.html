@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .quiz-box {
+            width: 100%; 
+            max-width: 1000px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .option {
+            margin: 8px 0;
+            display: block;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            background: #eee;
+        }
+
+        .correct {
+            background: #4CAF50 !important;
+            border-color: #4CAF50 !important;
+            color: white;
+        }
+
+        .incorrect {
+            background: #f44336 !important;
+            border-color: #f44336 !important;
+            color: white;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        #score {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2>Quiz</h2>
+    <div id="quiz"></div>
+    <button onclick="submitQuiz()">Submit</button>
+    <div id="score"></div>
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "What is the CSS?",
+            a: "Cascading Style Sheets",
+            b: "Computer Style Sheets",
+            c: "Creative Style Sheets",
+            d: "Colorful Style Sheets",
+            correct: "a"
+        },
+        {
+            question: "Which language is compiled?",
+            a: "Java",
+            b: "C",
+            c: "Python",
+            d: "JavaScript",
+            correct: "b"
+        },
+        {
+            question: "HTML full form?",
+            a: "HyperText Markup Language",
+            b: "HighText Machine Language",
+            c: "HyperLoop Machine Language",
+            d: "None",
+            correct: "a"
+        },
+        {
+            question: "CSS is used for?",
+            a: "Styling",
+            b: "Database",
+            c: "Server",
+            d: "OS",
+            correct: "a"
+        },
+        {
+            question: "What is DOM?",
+            a: "Document Object Model",
+            b: "Document Oriented Model",
+            c: "Data Object Model",
+            d: "Digital Object Model",
+            correct: "a"
+        }
+    ];
+
+    const quizBox = document.getElementById("quiz");
+
+    quizData.forEach((q, index) => {
+        quizBox.innerHTML += `
+            <div class="question">Q${index + 1}: ${q.question}</div>
+ 
+            <label class="option"><input type="radio" name="q${index}" value="a"> ${q.a}</label>
+            <label class="option"><input type="radio" name="q${index}" value="b"> ${q.b}</label>
+            <label class="option"><input type="radio" name="q${index}" value="c"> ${q.c}</label>
+            <label class="option"><input type="radio" name="q${index}" value="d"> ${q.d}</label>
+
+            <hr>
+        `;
+    });
+
+    function submitQuiz() {
+        let score = 0;
+
+        quizData.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const options = document.querySelectorAll(`input[name="q${index}"]`);
+
+            options.forEach(option => {
+                const box = option.closest("label");
+                box.classList.remove("correct", "incorrect");
+
+                if (selected && option === selected && option.value === q.correct) {
+                    box.classList.add("correct");
+                }
+
+                if (selected && option === selected && option.value !== q.correct) {
+                    box.classList.add("incorrect");
+                }
+            });
+
+            if (selected && selected.value === q.correct) score++;
+        });
+
+        document.getElementById("score").innerHTML =
+            `Your Score: ${score} / ${quizData.length}`;
+    }
+</script>
+
+</body>
+</html>
