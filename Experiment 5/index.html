@@ -1,0 +1,67 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .small-box {
+            width: 200px;
+            height: 200px;
+            background-color: rgb(237, 5, 226);
+            margin-bottom: 20px;
+            
+        }
+        .big-box {
+            width: 400px;
+            height: 400px;
+            background-color: rgb(5, 237, 226);
+            
+        }
+    </style>
+</head>
+<body>
+    
+    <script>
+        const body = document.querySelector('body');
+        const box = document.createElement('div');
+        const btn = document.createElement('button');
+        btn.textContent = 'Click Me';
+
+        box.classList.add('small-box');
+        box.style.marginBottom = '20px';
+
+        body.appendChild(box);
+        body.appendChild(btn);
+
+        btn.addEventListener('click', function() {
+            if (box.classList.contains('big-box')) {
+                box.classList.remove('big-box');
+                box.classList.add('small-box');
+            } else {
+                box.classList.remove('small-box');
+                box.classList.add('big-box');
+            }
+        });
+    </script>
+</body>
+</html> -->
+
+<div id="outer" style="padding:40px;background:#f88;">
+  Outer
+  <div id="inner" style="padding:40px;background:#8f8;">Inner</div>
+</div>
+
+<script>
+document.getElementById('outer').addEventListener('click', () => console.log('Outer bubble'));
+document.getElementById('inner').addEventListener('click', () => console.log('Inner bubble'));
+document.getElementById('outer').addEventListener('click', () => console.log('Outer capture'), true);
+</script>
